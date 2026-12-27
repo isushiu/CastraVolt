@@ -7,7 +7,6 @@ export default function SuggestedPoints({estimate,existing,bays,category}:Props)
   const {minimum,needed,message}=suggestMore(estimate,existing,bays);
   return <div className="suggested-points">
     <dl className="suggested-numbers">
-      <div><dt>Initial estimate</dt><dd>{estimate}</dd></div>
       <div><dt>Existing here</dt><dd>{existing}</dd></div>
       <div className="suggested-more"><dt>More suggested</dt><dd>{needed}</dd></div>
     </dl>

@@ -55,8 +55,8 @@
 
 /* Existing and suggested charging points */
 .existing-points-help{font-size:10px;line-height:1.6;color:var(--muted);margin-top:-10px;overflow-wrap:anywhere}.existing-points-help .text-button{font-size:10px}
-.suggested-points{border-top:1px solid var(--line);padding:18px 0;font-size:12px}
-.suggested-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}.suggested-numbers>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.suggested-numbers dt{font-size:11px;color:var(--muted)}.suggested-numbers dd{margin:2px 0 0;font-size:26px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}.suggested-numbers .suggested-more{background:var(--wash);border-color:#c9bdf3}.suggested-more dd{color:var(--iris)}
+.suggested-points{font-size:12px}
+.suggested-numbers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 14px}.suggested-numbers>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.suggested-numbers dt{font-size:11px;color:var(--muted)}.suggested-numbers dd{margin:2px 0 0;font-size:26px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}.suggested-numbers .suggested-more{background:var(--wash);border-color:#c9bdf3}.suggested-more dd{color:var(--iris)}
 .suggested-message{font-size:14px;font-weight:600;color:var(--ink)}.suggested-points details{margin-top:14px}.suggested-points .facility-counts{margin-top:10px}
 
 /* Area demand and other sites */

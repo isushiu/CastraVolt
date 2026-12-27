@@ -15,26 +15,12 @@ type Props = {
   children?: ReactNode;
 };
 
-// Names and order of the nearby-places list.
-const NEARBY = [
-  ['nearby_parking_count','Parking areas'],
-  ['nearby_petrol_count','Petrol stations'],
-  ['nearby_office_count','Offices'],
-  ['nearby_transit_count','Transit stations'],
-  ['nearby_hospital_count','Hospitals'],
-  ['nearby_hotel_count','Hotels'],
-  ['nearby_university_count','Universities'],
-  ['nearby_mall_count','Malls'],
-] as const;
 
 function EstimateResult({result,projectId,children}:{result:Prediction;projectId:string;children?:ReactNode}){
   const saved = result.input_snapshot as {
     site?: {latitude?:number;longitude?:number};
-    features?: Record<string,number|string>;
   };
-  const features = saved.features ?? {};
-  const places = NEARBY.filter(([key]) => features[key] !== undefined);
-
+  
   return <div className="prediction-result" role="status">
     <div className="estimate-columns">
       <div>
@@ -47,16 +33,8 @@ function EstimateResult({result,projectId,children}:{result:Prediction;projectId
         <Link className="back-link" to={`/projects/${projectId}`}>View site history <ArrowRight size={15}/></Link>
       </div>
 
-      {places.length>0&&<div>
-        <h3>Within 1 km of the pin</h3>
-        <dl className="facility-counts">
-          {places.map(([key,label])=><div key={key}><dt>{label}</dt><dd>{features[key]}</dd></div>)}
-        </dl>
-        {features.category&&<p className="estimate-note">Site category: {features.category}</p>}
-      </div>}
+            <div>{children}</div>
     </div>
-
-    {children}
 
     <details>
       <summary>Technical details</summary>
