@@ -36,8 +36,8 @@ def test_upgrade_from_existing_adoption_revision_preserves_prediction_history(ac
         with Session(engine) as db:
             saved=db.get(Prediction,pid)
             assert saved.input_snapshot=={'legacy':'preserve'} and saved.adoption_value==560 and saved.displayed_total==4
-            assert db.scalar(text('SELECT COUNT(*) FROM registration_months'))==66
-            assert db.scalar(text('SELECT SUM(count) FROM registration_months'))==6401
+            assert db.scalar(text('SELECT COUNT(*) FROM registration_months'))==70
+            assert db.scalar(text('SELECT SUM(count) FROM registration_months'))==6644
             assert db.scalar(text("SELECT version_num FROM alembic_version"))=='0008_registration_trends'
             assert db.scalar(text("SELECT is_nullable FROM information_schema.columns WHERE table_name='predictions' AND column_name='adoption_value'"))=='YES'
     finally:engine.dispose()

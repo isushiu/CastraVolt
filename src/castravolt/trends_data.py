@@ -6,7 +6,7 @@ from importlib.resources import files
 from pathlib import Path
 
 STATES=('SELANGOR','W.P. KUALA LUMPUR')
-SOURCES=((2024,'ev_registration2024.csv',12),(2025,'ev_registration2025.csv',12),(2026,'vehicles_2026.csv',9))
+SOURCES=((2024,'ev_registration2024.csv',12),(2025,'ev_registration2025.csv',12),(2026,'vehicles_2026.csv',11))
 
 
 def identity(data):

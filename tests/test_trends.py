@@ -11,39 +11,39 @@ def dataset():
 
 def test_sources_reconcile_and_missing_2026_months_are_not_zero():
     data=dataset();validate_snapshot(data)
-    assert len(data['months'])==66
+    assert len(data['months'])==70
     assert sum(r['count'] for r in data['months'] if r['month'].startswith('2024'))==2688
     assert sum(r['count'] for r in data['months'] if r['month'].startswith('2025'))==1797
-    assert sum(r['count'] for r in data['months'] if r['month'].startswith('2026'))==1916
-    assert not any(r['month']>'2026-09' for r in data['months'])
+    assert sum(r['count'] for r in data['months'] if r['month'].startswith('2026'))==2159
+    assert not any(r['month']>'2026-11' for r in data['months'])
     broken=copy.deepcopy(data);broken['months'][0]['count']+=1
     with pytest.raises(ValueError):validate_snapshot(broken)
 
 
 def test_defaults_and_same_period_growth():
     data=dataset();result=calculate_dashboard(data,TrendFilters())
-    assert result['total']==6401
-    assert result['covered_months']==33
-    assert result['average_per_month']==pytest.approx(6401/33)
+    assert result['total']==6644
+    assert result['covered_months']==35
+    assert result['average_per_month']==pytest.approx(6644/35)
     filtered=calculate_dashboard(data,TrendFilters(years=[2026]))
-    assert filtered['covered_months']==9
+    assert filtered['covered_months']==11
     for metric in filtered['metrics']:
         assert metric['growth']['available']
         assert metric['growth']['previous_start']=='2025-01'
-        assert metric['growth']['previous_end']=='2025-09'
-        previous=sum(r['count'] for r in data['months'] if r['state']==metric['state'] and '2025-01'<=r['month']<='2025-09')
+        assert metric['growth']['previous_end']=='2025-11'
+        previous=sum(r['count'] for r in data['months'] if r['state']==metric['state'] and '2025-01'<=r['month']<='2025-11')
         assert metric['growth']['percent']==pytest.approx((metric['total']-previous)/previous*100)
 
 
 def test_unavailable_zero_and_year_comparison():
     data=dataset()
-    empty=calculate_dashboard(data,TrendFilters(years=[2026],start_month='2026-10',end_month='2026-12'))
+    empty=calculate_dashboard(data,TrendFilters(years=[2026],start_month='2026-12',end_month='2026-12'))
     assert empty['total'] is None and empty['average_per_month'] is None
     assert not empty['months']
     result=calculate_dashboard(data,TrendFilters(comparison_mode='year_over_year',calendar_month_start=1,calendar_month_end=12))
-    assert result['common_month_window']==[1,9]
-    # Source coverage remains explicit; noncovered Oct–Dec 2026 are not inserted.
-    assert len(result['months'])==66
+    assert result['common_month_window']==[1,11]
+    # Source coverage remains explicit; noncovered December 2026 is not inserted.
+    assert len(result['months'])==70
     for row in data['months']:
         if row['month'].startswith('2025'):row['count']=0
     result=calculate_dashboard(data,TrendFilters(years=[2026]))
@@ -117,5 +117,5 @@ def test_csv_import_filters_scope_and_parses_both_date_formats(tmp_path):
             writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
     data=build_snapshot(tmp_path)
     assert sum(r['count'] for r in data['months'])==3
-    assert len(data['months'])==66
+    assert len(data['months'])==70
     assert all(s['accepted']==1 and s['excluded']==3 for s in data['sources'])

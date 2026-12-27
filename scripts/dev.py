@@ -243,6 +243,8 @@ def start(root=ROOT):
         run(['docker','compose','up','-d','db','--wait','--wait-timeout','90'],root)
         print('2/4 Applying database migrations…',flush=True)
         run([str(python),'-m','alembic','upgrade','head'],root)
+        # The first migration only seeds new databases; publish refreshed figures to existing ones too.
+        run([str(python),str(root/'scripts/import_registration_trends.py')],root)
         log_dir = root/'tmp'
         log_dir.mkdir(exist_ok=True)
         for label,command,check in [
