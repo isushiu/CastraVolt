@@ -69,3 +69,9 @@
 .option-number,.option-pin span{display:grid;place-items:center;width:26px;height:26px;flex-shrink:0;border-radius:50%;background:var(--success);color:#fff;font-size:12px;font-weight:600}.option-pin{background:none;border:0}.option-pin span{border:2px solid #fff;box-shadow:0 1px 4px #0005}
 .option-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 @media(max-width:600px){.planning-card{padding:20px}.site-options li{flex-wrap:wrap}.site-options li>div:first-of-type{flex-basis:70%}.option-actions{flex-direction:row;align-items:center;flex-basis:100%;padding-left:40px}}
+
+
+/* How this estimate was made */
+.estimate-steps{margin-bottom:14px}
+.estimate-steps ol{margin:12px 0 0;padding-left:20px;font-size:12px;line-height:1.6}
+.estimate-steps li{margin-bottom:8px}

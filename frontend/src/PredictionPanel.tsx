@@ -19,7 +19,10 @@ type Props = {
 function EstimateResult({result,projectId,children}:{result:Prediction;projectId:string;children?:ReactNode}){
   const saved = result.input_snapshot as {
     site?: {latitude?:number;longitude?:number};
+    features?: {category?:string};
   };
+  
+  const category = saved.features?.category;
   
   return <div className="prediction-result" role="status">
     <div className="estimate-columns">
@@ -35,6 +38,16 @@ function EstimateResult({result,projectId,children}:{result:Prediction;projectId
 
             <div>{children}</div>
     </div>
+
+        <details className="estimate-steps">
+      <summary>How this estimate was made</summary>
+      <ol>
+        <li>We count eight types of places within 1 km of your pin, using OpenStreetMap data: malls, petrol stations, hotels, offices, transit stations, universities, hospitals and parking areas.</li>
+        <li>The model {category?`combines those counts with your site category (${category})`:'uses those counts'}, based on patterns in MEVnet planning data.</li>
+        <li>We subtract the existing charging points to show how many more are suggested. If you enter parking bays, we also check the 2% guideline minimum.</li>
+      </ol>
+      <p className="estimate-note">Not included: EV registrations, traffic, grid capacity, land and cost. Use this as a starting point, not a final decision.</p>
+    </details>
 
     <details>
       <summary>Technical details</summary>
