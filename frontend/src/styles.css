@@ -75,3 +75,15 @@
 .estimate-steps{margin-bottom:14px}
 .estimate-steps ol{margin:12px 0 0;padding-left:20px;font-size:12px;line-height:1.6}
 .estimate-steps li{margin-bottom:8px}
+
+
+/* Saved estimate history */
+.history-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.history-top strong{font-size:32px;color:var(--iris);margin-right:6px}
+.history-top span{font-size:12px;color:var(--muted)}
+.history-item h4{font-size:13px;margin:16px 0 8px}
+.history-item p{font-size:12px}
+.history-places{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0 32px;margin:0 0 16px;font-size:12px}
+.history-places>div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0}
+.history-places dt{color:var(--muted)}
+.history-places dd{margin:0;font-weight:600}
