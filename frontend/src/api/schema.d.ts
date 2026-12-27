@@ -368,6 +368,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/planning": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Planning Context */
+        get: operations["planning_context_api_v1_planning_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/trends": {
         parameters: {
             query?: never;
@@ -474,11 +491,49 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Area */
+        Area: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Estimated Evs */
+            estimated_evs: number;
+            /** Charging Points */
+            charging_points: number;
+            /** Evs Per Point */
+            evs_per_point: number | null;
+            /**
+             * Rating
+             * @enum {string}
+             */
+            rating: "High" | "Medium" | "Low" | "Not scored";
+            /** Points To Average */
+            points_to_average: number | null;
+        };
         /** AuthResult */
         AuthResult: {
             user: components["schemas"]["Planner"];
             /** Csrf Token */
             csrf_token: string;
+        };
+        /** Charger */
+        Charger: {
+            /** Name */
+            name: string;
+            /** Points */
+            points: number;
+            /**
+             * Access
+             * @enum {string}
+             */
+            access: "public" | "restricted";
+            /** Source */
+            source: string;
+            /** Recorded */
+            recorded: string;
+            /** Distance Metres */
+            distance_metres: number;
         };
         /** CsrfResult */
         CsrfResult: {
@@ -561,6 +616,31 @@ export interface components {
             /** State */
             state: string;
         };
+        /** PinArea */
+        PinArea: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Estimated Evs */
+            estimated_evs: number;
+            /** Charging Points */
+            charging_points: number;
+            /** Evs Per Point */
+            evs_per_point: number | null;
+            /**
+             * Rating
+             * @enum {string}
+             */
+            rating: "High" | "Medium" | "Low" | "Not scored";
+            /** Points To Average */
+            points_to_average: number | null;
+            /** Polygons */
+            polygons: [
+                number,
+                number
+            ][][][];
+        };
         /** Planner */
         Planner: {
             /**
@@ -572,6 +652,28 @@ export interface components {
             name: string;
             /** Email */
             email: string;
+        };
+        /** PlanningContext */
+        PlanningContext: {
+            /** Latitude */
+            latitude: number;
+            /** Longitude */
+            longitude: number;
+            /** Prepared */
+            prepared: string;
+            /** Recorded Points */
+            recorded_points: number;
+            /** Chargers */
+            chargers: components["schemas"]["Charger"][];
+            area: components["schemas"]["PinArea"] | null;
+            /** Areas */
+            areas: components["schemas"]["Area"][];
+            /** Average Evs Per Point */
+            average_evs_per_point: number;
+            /** At Proposed Site */
+            at_proposed_site: boolean;
+            /** Options */
+            options: components["schemas"]["SiteOption"][];
         };
         /** PoiProvenance */
         PoiProvenance: {
@@ -828,6 +930,25 @@ export interface components {
              * @default
              */
             address: string;
+        };
+        /** SiteOption */
+        SiteOption: {
+            /** Name */
+            name: string;
+            /** Category */
+            category: string;
+            /** Latitude */
+            latitude: number;
+            /** Longitude */
+            longitude: number;
+            /** Distance Metres */
+            distance_metres: number;
+            /** Estimate */
+            estimate: number | null;
+            /** Area Name */
+            area_name: string | null;
+            /** Area Rating */
+            area_rating: ("High" | "Medium" | "Low" | "Not scored") | null;
         };
         /** SitePatch */
         SitePatch: {
@@ -1790,6 +1911,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PreparedContext"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    planning_context_api_v1_planning_get: {
+        parameters: {
+            query: {
+                latitude: number;
+                longitude: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanningContext"];
                 };
             };
             /** @description Validation Error */

@@ -20,6 +20,7 @@ from castravolt.projects import router as projects_router
 from castravolt.locations import router as locations_router
 from castravolt.features import router as features_router
 from castravolt.predictions import router as predictions_router
+from castravolt.planning import router as planning_router
 from castravolt.inference import load_model
 from castravolt.trends import router as trends_router
 from castravolt.trend_summaries import router as summary_router
@@ -67,6 +68,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(locations_router)
     app.include_router(features_router)
     app.include_router(predictions_router)
+    app.include_router(planning_router)
     app.include_router(trends_router)
     app.include_router(summary_router)
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins,
