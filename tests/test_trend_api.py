@@ -25,9 +25,9 @@ def test_dashboard_authenticated_reconciled_and_validated(client,account_setting
     assert client.get('/api/v1/trends').status_code==401
     login(client,account_settings)
     data=client.get('/api/v1/trends').json()
-    assert data['total']==6401 and len(data['months'])==66
+    assert data['total']==6644 and len(data['months'])==70
     assert data['summary_enabled'] is False
-    assert client.get('/api/v1/trends?years=2026&start_month=2026-10').json()['total'] is None
+    assert client.get('/api/v1/trends?years=2026&start_month=2026-12').json()['total'] is None
     assert client.get('/api/v1/trends?states=JOHOR').status_code==422
     assert client.get('/api/v1/trends?comparison_mode=year_over_year&start_month=2026-01').status_code==422
 
@@ -115,13 +115,13 @@ def test_reimport_is_idempotent_and_new_versions_do_not_mix_months(client,accoun
     original=packaged_snapshot()
     with Session(client.app.state.engine) as db:
         publish_snapshot(db,original);publish_snapshot(db,original);db.commit()
-        assert db.scalar(select(func.count()).select_from(RegistrationMonth).where(RegistrationMonth.version_id==original['version']))==66
+        assert db.scalar(select(func.count()).select_from(RegistrationMonth).where(RegistrationMonth.version_id==original['version']))==70
         revised=copy.deepcopy(original);revised['sources'][0]['sha256']='f'*64;revised['version']=identity(revised)
         publish_snapshot(db,revised);db.commit()
         assert db.scalar(select(func.count()).select_from(RegistrationVersion).where(RegistrationVersion.active.is_(True)))==1
     try:
         dashboard=client.get('/api/v1/trends').json()
-        assert dashboard['source_version']==revised['version'] and dashboard['total']==6401
+        assert dashboard['source_version']==revised['version'] and dashboard['total']==6644
         assert write(client,'POST','/trends/summary',{'filters':dashboard['filters'],'source_version':original['version']}).status_code==409
     finally:
         with Session(client.app.state.engine) as db:publish_snapshot(db,original);db.commit()

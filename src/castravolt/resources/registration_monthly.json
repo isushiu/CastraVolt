@@ -12,20 +12,20 @@
   "sources": [
     {
       "filename": "ev_registration2024.csv",
-      "sha256": "af7d74ca5a30aa84bd41f01727e41ee04e2af6b81002e79b30c3bc38aa35c88c",
+      "sha256": "a834593a29de0c1f4de68a54fa240e73e10603145ed9d0f98238e02daa87aa2e",
       "accepted": 2688,
       "excluded": 0
     },
     {
       "filename": "ev_registration2025.csv",
-      "sha256": "29dc875544b21a626222682f4c2d06b79d56773a6c71b5d708f31a7335c94dad",
+      "sha256": "042d9e301874a9d391b5d2bc50c7394b37ea81014b37f4892568d3a6a2288a93",
       "accepted": 1797,
       "excluded": 0
     },
     {
       "filename": "vehicles_2026.csv",
-      "sha256": "b84a838b10376635fbe1e80b43404b9debc8d1268262f1e8b5799baf343882a2",
-      "accepted": 1916,
+      "sha256": "4f77276278046aa2f45eebd283bc6e3f363ff9248ccfb7f8e3585c13e12b7760",
+      "accepted": 2159,
       "excluded": 0
     }
   ],
@@ -58,13 +58,13 @@
       "state": "SELANGOR",
       "year": 2026,
       "start_month": "2026-01",
-      "end_month": "2026-09"
+      "end_month": "2026-11"
     },
     {
       "state": "W.P. KUALA LUMPUR",
       "year": 2026,
       "start_month": "2026-01",
-      "end_month": "2026-09"
+      "end_month": "2026-11"
     }
   ],
   "months": [
@@ -354,6 +354,16 @@
       "count": 67
     },
     {
+      "state": "SELANGOR",
+      "month": "2026-10",
+      "count": 35
+    },
+    {
+      "state": "SELANGOR",
+      "month": "2026-11",
+      "count": 44
+    },
+    {
       "state": "W.P. KUALA LUMPUR",
       "month": "2026-01",
       "count": 180
@@ -397,7 +407,17 @@
       "state": "W.P. KUALA LUMPUR",
       "month": "2026-09",
       "count": 155
+    },
+    {
+      "state": "W.P. KUALA LUMPUR",
+      "month": "2026-10",
+      "count": 74
+    },
+    {
+      "state": "W.P. KUALA LUMPUR",
+      "month": "2026-11",
+      "count": 90
     }
   ],
-  "version": "b028c5d4e5621e75cf4f6b263e5094e34976ad35b0e3c5a749badbe056f8531d"
+  "version": "e08b6a5395a121034a0335a985dc140cfaac7d1f5ca169b321bf447f804cfff8"
 }

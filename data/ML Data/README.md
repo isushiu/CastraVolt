@@ -57,3 +57,14 @@ The POI/category/state Colab notebook also requires updated_mevnet_row_groups.cs
 
 
 27 October feature cleanup: removed state_ev_registrations from updated_mevnet.csv and its 1 km backup, plus adoption fields from derived audit tables. Current dataset has 1,902 unchanged rows and 11 columns: eight POIs, category, state and total_planned_chargers. Preparation script will not re-add adoption. Updated preparation hash and rebuilt CastraVolt_POI_Category_State.ipynb to accept the revised dataset. Registration source files retained separately for the dashboard.
+
+
+## Registration refresh (25 December 2026)
+
+`vehicles_2026.csv` now covers January to November 2026: 2,159 electric motokar records (Selangor 685; Kuala Lumpur 1,474), using the same filters as before. This replaces the January to September figures above (1,916). The records come from the JPJ files on data.gov.my (source updated 9 December 2026). The large raw 2026 files in the parent folder of this repository are still the older copies. The 2024 and 2025 files were left as they are: row counts match the source, which has only refined some model names.
+
+MEVnet was rechecked on 25 December 2026: all 4,477 records are identical to the October copy, so the charger dataset is unchanged.
+
+`../area_ev_demand_2026.xlsx` holds estimated EV demand by parliament area and district. These are modelled estimates, not registrations; see its Read me sheet.
+
+The 2026 end month in `src/castravolt/trends_data.py` is set to 11 to match this file.

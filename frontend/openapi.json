@@ -1118,6 +1118,61 @@
         }
       }
     },
+    "/api/v1/planning": {
+      "get": {
+        "tags": [
+          "Planning context"
+        ],
+        "summary": "Planning Context",
+        "operationId": "planning_context_api_v1_planning_get",
+        "parameters": [
+          {
+            "name": "latitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Latitude"
+            }
+          },
+          {
+            "name": "longitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Longitude"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanningContext"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/trends": {
       "get": {
         "tags": [
@@ -1353,6 +1408,69 @@
   },
   "components": {
     "schemas": {
+      "Area": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "estimated_evs": {
+            "type": "integer",
+            "title": "Estimated Evs"
+          },
+          "charging_points": {
+            "type": "integer",
+            "title": "Charging Points"
+          },
+          "evs_per_point": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evs Per Point"
+          },
+          "rating": {
+            "type": "string",
+            "enum": [
+              "High",
+              "Medium",
+              "Low",
+              "Not scored"
+            ],
+            "title": "Rating"
+          },
+          "points_to_average": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Points To Average"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "estimated_evs",
+          "charging_points",
+          "evs_per_point",
+          "rating",
+          "points_to_average"
+        ],
+        "title": "Area"
+      },
       "AuthResult": {
         "properties": {
           "user": {
@@ -1369,6 +1487,48 @@
           "csrf_token"
         ],
         "title": "AuthResult"
+      },
+      "Charger": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "points": {
+            "type": "integer",
+            "title": "Points"
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "public",
+              "restricted"
+            ],
+            "title": "Access"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "recorded": {
+            "type": "string",
+            "title": "Recorded"
+          },
+          "distance_metres": {
+            "type": "number",
+            "title": "Distance Metres"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "points",
+          "access",
+          "source",
+          "recorded",
+          "distance_metres"
+        ],
+        "title": "Charger"
       },
       "CsrfResult": {
         "properties": {
@@ -1558,6 +1718,93 @@
         ],
         "title": "ModelFeatures"
       },
+      "PinArea": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "estimated_evs": {
+            "type": "integer",
+            "title": "Estimated Evs"
+          },
+          "charging_points": {
+            "type": "integer",
+            "title": "Charging Points"
+          },
+          "evs_per_point": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evs Per Point"
+          },
+          "rating": {
+            "type": "string",
+            "enum": [
+              "High",
+              "Medium",
+              "Low",
+              "Not scored"
+            ],
+            "title": "Rating"
+          },
+          "points_to_average": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Points To Average"
+          },
+          "polygons": {
+            "items": {
+              "items": {
+                "items": {
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array",
+                  "maxItems": 2,
+                  "minItems": 2
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Polygons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "estimated_evs",
+          "charging_points",
+          "evs_per_point",
+          "rating",
+          "points_to_average",
+          "polygons"
+        ],
+        "title": "PinArea"
+      },
       "Planner": {
         "properties": {
           "id": {
@@ -1581,6 +1828,79 @@
           "email"
         ],
         "title": "Planner"
+      },
+      "PlanningContext": {
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "title": "Longitude"
+          },
+          "prepared": {
+            "type": "string",
+            "title": "Prepared"
+          },
+          "recorded_points": {
+            "type": "integer",
+            "title": "Recorded Points"
+          },
+          "chargers": {
+            "items": {
+              "$ref": "#/components/schemas/Charger"
+            },
+            "type": "array",
+            "title": "Chargers"
+          },
+          "area": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PinArea"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "areas": {
+            "items": {
+              "$ref": "#/components/schemas/Area"
+            },
+            "type": "array",
+            "title": "Areas"
+          },
+          "average_evs_per_point": {
+            "type": "number",
+            "title": "Average Evs Per Point"
+          },
+          "at_proposed_site": {
+            "type": "boolean",
+            "title": "At Proposed Site"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/SiteOption"
+            },
+            "type": "array",
+            "title": "Options"
+          }
+        },
+        "type": "object",
+        "required": [
+          "latitude",
+          "longitude",
+          "prepared",
+          "recorded_points",
+          "chargers",
+          "area",
+          "areas",
+          "average_evs_per_point",
+          "at_proposed_site",
+          "options"
+        ],
+        "title": "PlanningContext"
       },
       "PoiProvenance": {
         "properties": {
@@ -2094,6 +2414,81 @@
           "longitude"
         ],
         "title": "SiteInput"
+      },
+      "SiteOption": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "latitude": {
+            "type": "number",
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "title": "Longitude"
+          },
+          "distance_metres": {
+            "type": "number",
+            "title": "Distance Metres"
+          },
+          "estimate": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate"
+          },
+          "area_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area Name"
+          },
+          "area_rating": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "High",
+                  "Medium",
+                  "Low",
+                  "Not scored"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area Rating"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "category",
+          "latitude",
+          "longitude",
+          "distance_metres",
+          "estimate",
+          "area_name",
+          "area_rating"
+        ],
+        "title": "SiteOption"
       },
       "SitePatch": {
         "properties": {

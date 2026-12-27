@@ -1074,6 +1074,11 @@
 2026-06-26,car,motokar,black,electric,W.P. Kuala Lumpur
 2026-06-26,car,motokar,black,electric,W.P. Kuala Lumpur
 2026-06-28,car,motokar,black,electric,W.P. Kuala Lumpur
+2026-06-29,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-06-29,car,motokar,black,electric,W.P. Kuala Lumpur
+2026-06-29,car,motokar,white,electric,Selangor
+2026-06-29,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-06-29,car,motokar,grey,electric,W.P. Kuala Lumpur
 2026-06-29,car,motokar,white,electric,Selangor
 2026-06-29,car,motokar,black,electric,W.P. Kuala Lumpur
 2026-06-29,car,motokar,grey,electric,W.P. Kuala Lumpur
@@ -1082,11 +1087,6 @@
 2026-06-29,car,motokar,grey,electric,W.P. Kuala Lumpur
 2026-06-29,car,motokar,grey,electric,Selangor
 2026-06-29,car,motokar,black,electric,W.P. Kuala Lumpur
-2026-06-29,car,motokar,white,electric,W.P. Kuala Lumpur
-2026-06-29,car,motokar,black,electric,W.P. Kuala Lumpur
-2026-06-29,car,motokar,white,electric,Selangor
-2026-06-29,car,motokar,white,electric,W.P. Kuala Lumpur
-2026-06-29,car,motokar,grey,electric,W.P. Kuala Lumpur
 2026-06-30,car,motokar,red,electric,W.P. Kuala Lumpur
 2026-06-30,car,motokar,beige,electric,W.P. Kuala Lumpur
 2026-06-30,car,motokar,white,electric,Selangor
@@ -1258,8 +1258,8 @@
 2026-07-23,car,motokar,silver,electric,Selangor
 2026-07-23,car,motokar,silver,electric,W.P. Kuala Lumpur
 2026-07-23,car,motokar,silver,electric,Selangor
-2026-07-23,car,motokar,purple,electric,W.P. Kuala Lumpur
 2026-07-23,car,motokar,grey,electric,Selangor
+2026-07-23,car,motokar,purple,electric,W.P. Kuala Lumpur
 2026-07-23,car,motokar,white,electric,W.P. Kuala Lumpur
 2026-07-23,car,motokar,black,electric,Selangor
 2026-07-24,car,motokar,beige,electric,W.P. Kuala Lumpur
@@ -1915,3 +1915,246 @@
 2026-09-30,car,motokar,grey,electric,W.P. Kuala Lumpur
 2026-09-30,car,motokar,black,electric,Selangor
 2026-09-30,car,motokar,red,electric,Selangor
+2026-10-01,car,motokar,black,electric,W.P. Kuala Lumpur
+2026-10-01,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-10-01,car,motokar,green,electric,Selangor
+2026-10-02,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-10-02,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-10-02,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-10-03,car,motokar,gold,electric,W.P. Kuala Lumpur
+2026-10-05,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-10-05,car,motokar,black,electric,W.P. Kuala Lumpur
+2026-10-06,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-06,car,motokar,black,electric,W.P. Kuala Lumpur
+2026-10-07,car,motokar,green,electric,Selangor
+2026-10-07,car,motokar,silver,electric,W.P. Kuala Lumpur
+2026-10-08,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-08,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-10-08,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-10-08,car,motokar,silver,electric,Selangor
+2026-10-09,car,motokar,grey,electric,Selangor
+2026-10-09,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-10-09,car,motokar,green,electric,Selangor
+2026-10-09,car,motokar,green,electric,Selangor
+2026-10-09,car,motokar,grey,electric,Selangor
+2026-10-12,car,motokar,gold,electric,W.P. Kuala Lumpur
+2026-10-12,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-10-12,car,motokar,yellow,electric,Selangor
+2026-10-13,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-13,car,motokar,blue,electric,Selangor
+2026-10-13,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-10-13,car,motokar,yellow,electric,Selangor
+2026-10-14,car,motokar,yellow,electric,Selangor
+2026-10-14,car,motokar,yellow,electric,Selangor
+2026-10-15,car,motokar,grey,electric,Selangor
+2026-10-15,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-10-15,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-10-16,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-10-16,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-10-16,car,motokar,green,electric,Selangor
+2026-10-16,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-10-16,car,motokar,silver,electric,W.P. Kuala Lumpur
+2026-10-16,car,motokar,grey,electric,Selangor
+2026-10-19,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-19,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-10-19,car,motokar,pink,electric,Selangor
+2026-10-20,car,motokar,black,electric,W.P. Kuala Lumpur
+2026-10-20,car,motokar,pink,electric,Selangor
+2026-10-20,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-10-20,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-10-21,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-21,car,motokar,green,electric,Selangor
+2026-10-21,car,motokar,pink,electric,Selangor
+2026-10-21,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-22,car,motokar,silver,electric,W.P. Kuala Lumpur
+2026-10-22,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-10-22,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-10-22,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-10-22,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-10-23,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-23,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-23,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-10-23,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-10-23,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-23,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-23,car,motokar,grey,electric,Selangor
+2026-10-23,car,motokar,grey,electric,Selangor
+2026-10-23,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-23,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-10-26,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-10-26,car,motokar,silver,electric,W.P. Kuala Lumpur
+2026-10-26,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-10-27,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-10-27,car,motokar,grey,electric,Selangor
+2026-10-27,car,motokar,blue,electric,Selangor
+2026-10-27,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-27,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-10-27,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-10-27,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-10-27,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-27,car,motokar,grey,electric,Selangor
+2026-10-27,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-10-27,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-28,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-28,car,motokar,blue,electric,Selangor
+2026-10-28,car,motokar,blue,electric,W.P. Kuala Lumpur
+2026-10-28,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-28,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-10-28,car,motokar,silver,electric,W.P. Kuala Lumpur
+2026-10-28,car,motokar,purple,electric,Selangor
+2026-10-29,car,motokar,blue,electric,Selangor
+2026-10-29,car,motokar,green,electric,Selangor
+2026-10-29,car,motokar,pink,electric,Selangor
+2026-10-29,car,motokar,pink,electric,Selangor
+2026-10-29,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-29,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-29,car,motokar,grey,electric,Selangor
+2026-10-29,car,motokar,grey,electric,Selangor
+2026-10-29,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-10-29,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-10-29,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-30,car,motokar,blue,electric,W.P. Kuala Lumpur
+2026-10-30,car,motokar,black,electric,W.P. Kuala Lumpur
+2026-10-30,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-10-30,car,motokar,silver,electric,Selangor
+2026-10-30,car,motokar,pink,electric,Selangor
+2026-10-30,car,motokar,green,electric,Selangor
+2026-10-30,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-10-31,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-10-31,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-10-31,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-10-31,car,motokar,silver,electric,W.P. Kuala Lumpur
+2026-11-02,car,motokar,pink,electric,Selangor
+2026-11-02,car,motokar,green,electric,Selangor
+2026-11-02,car,motokar,blue,electric,Selangor
+2026-11-03,car,motokar,yellow,electric,Selangor
+2026-11-03,car,motokar,grey,electric,Selangor
+2026-11-03,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-11-04,car,motokar,silver,electric,W.P. Kuala Lumpur
+2026-11-04,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-11-04,car,motokar,green,electric,Selangor
+2026-11-05,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-05,car,motokar,black,electric,Selangor
+2026-11-05,car,motokar,white,electric,Selangor
+2026-11-05,car,motokar,grey,electric,Selangor
+2026-11-06,car,motokar,black,electric,W.P. Kuala Lumpur
+2026-11-06,car,motokar,purple,electric,W.P. Kuala Lumpur
+2026-11-06,car,motokar,yellow,electric,Selangor
+2026-11-10,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-11-10,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-11-11,car,motokar,grey,electric,Selangor
+2026-11-12,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-11-12,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-11-12,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-11-12,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-12,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-13,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-13,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-11-13,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-11-13,car,motokar,grey,electric,Selangor
+2026-11-13,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-11-13,car,motokar,grey,electric,Selangor
+2026-11-16,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-16,car,motokar,pink,electric,Selangor
+2026-11-16,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-17,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-11-17,car,motokar,beige,electric,W.P. Kuala Lumpur
+2026-11-17,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-11-17,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-11-17,car,motokar,grey,electric,Selangor
+2026-11-17,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-17,car,motokar,blue,electric,Selangor
+2026-11-18,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-11-18,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-18,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-18,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-11-18,car,motokar,red,electric,W.P. Kuala Lumpur
+2026-11-18,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-18,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-18,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-11-18,car,motokar,silver,electric,Selangor
+2026-11-19,car,motokar,black,electric,Selangor
+2026-11-19,car,motokar,blue,electric,W.P. Kuala Lumpur
+2026-11-19,car,motokar,black,electric,W.P. Kuala Lumpur
+2026-11-19,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-19,car,motokar,white,electric,Selangor
+2026-11-19,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-19,car,motokar,silver,electric,W.P. Kuala Lumpur
+2026-11-19,car,motokar,grey,electric,Selangor
+2026-11-19,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-11-19,car,motokar,yellow,electric,Selangor
+2026-11-19,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-11-20,car,motokar,blue,electric,Selangor
+2026-11-20,car,motokar,grey,electric,Selangor
+2026-11-20,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-11-20,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-20,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-11-20,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-11-20,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-11-20,car,motokar,blue,electric,W.P. Kuala Lumpur
+2026-11-20,car,motokar,black,electric,Selangor
+2026-11-20,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-11-20,car,motokar,grey,electric,Selangor
+2026-11-20,car,motokar,silver,electric,Selangor
+2026-11-20,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-11-20,car,motokar,grey,electric,Selangor
+2026-11-21,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-11-21,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-11-23,car,motokar,blue,electric,W.P. Kuala Lumpur
+2026-11-23,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-11-23,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-11-23,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-11-23,car,motokar,grey,electric,Selangor
+2026-11-23,car,motokar,grey,electric,Selangor
+2026-11-23,car,motokar,grey,electric,Selangor
+2026-11-23,car,motokar,black,electric,W.P. Kuala Lumpur
+2026-11-23,car,motokar,grey,electric,Selangor
+2026-11-24,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-24,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-11-24,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-11-24,car,motokar,blue,electric,W.P. Kuala Lumpur
+2026-11-24,car,motokar,green,electric,Selangor
+2026-11-24,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-11-24,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-11-24,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-11-24,car,motokar,purple,electric,W.P. Kuala Lumpur
+2026-11-24,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-11-24,car,motokar,blue,electric,W.P. Kuala Lumpur
+2026-11-25,car,motokar,white,electric,Selangor
+2026-11-25,car,motokar,red,electric,W.P. Kuala Lumpur
+2026-11-25,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-25,car,motokar,yellow,electric,W.P. Kuala Lumpur
+2026-11-25,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-11-25,car,motokar,green,electric,Selangor
+2026-11-25,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-25,car,motokar,white,electric,Selangor
+2026-11-26,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-26,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-11-26,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-11-26,car,motokar,yellow,electric,Selangor
+2026-11-26,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-11-26,car,motokar,grey,electric,Selangor
+2026-11-26,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-26,car,motokar,grey,electric,Selangor
+2026-11-26,car,motokar,blue,electric,Selangor
+2026-11-26,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-27,car,motokar,grey,electric,Selangor
+2026-11-27,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-27,car,motokar,blue,electric,W.P. Kuala Lumpur
+2026-11-27,car,motokar,pink,electric,W.P. Kuala Lumpur
+2026-11-27,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-11-27,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-27,car,motokar,purple,electric,W.P. Kuala Lumpur
+2026-11-27,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-27,car,motokar,white,electric,Selangor
+2026-11-29,car,motokar,blue,electric,W.P. Kuala Lumpur
+2026-11-30,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-30,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-30,car,motokar,white,electric,Selangor
+2026-11-30,car,motokar,grey,electric,Selangor
+2026-11-30,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-30,car,motokar,green,electric,W.P. Kuala Lumpur
+2026-11-30,car,motokar,silver,electric,W.P. Kuala Lumpur
+2026-11-30,car,motokar,white,electric,W.P. Kuala Lumpur
+2026-11-30,car,motokar,grey,electric,W.P. Kuala Lumpur
+2026-11-30,car,motokar,grey,electric,Selangor

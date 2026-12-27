@@ -3,6 +3,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Estimator from './estimator';
+import { planningFixture } from './planning.fixture';
 
 vi.mock('./SiteMap',()=>({default:({onSelect}:{onSelect:(point:{latitude:number;longitude:number})=>void})=><div><button onClick={()=>onSelect({latitude:3.1579,longitude:101.7116})}>Choose KL pin</button><button onClick={()=>onSelect({latitude:3.0738,longitude:101.5183})}>Choose Selangor pin</button></div>}));
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
@@ -16,6 +17,7 @@ function setup(extra?:(path:string,options?:RequestInit)=>Promise<Response>|unde
     if(path.endsWith('/reference/site-categories'))return new Response('["Office","Unknown"]');
     if(path.endsWith('/projects/p1/sites')||path.endsWith('/sites/s1'))return new Response(JSON.stringify(site));
     if(path.includes('/locations/address'))return new Response(JSON.stringify({latitude:3.1579,longitude:101.7116,state:'W.P. KUALA LUMPUR',name:'KLCC',address:'KLCC, Malaysia'}));
+    if(path.includes('/planning?'))return new Response(JSON.stringify(planningFixture));
     if(path.includes('/locations/validate'))return new Response(JSON.stringify({latitude:3.1579,longitude:101.7116,state:path.includes('3.0738')?'SELANGOR':'W.P. KUALA LUMPUR',boundary_version:'fixture',urban_coverage:'provisional'}));
     if(path.endsWith('/projects'))return new Response(JSON.stringify([project]));
     return new Response(JSON.stringify(project));
@@ -125,8 +127,19 @@ test('prediction retries reuse a request key and edits clear the displayed resul
   fireEvent.click(screen.getByRole('button',{name:'Generate estimate'}));await screen.findByText('Saved to this site’s prediction history.');
   expect(bodies[0].idempotency_key).toBe(bodies[1].idempotency_key);
   expect(bodies[0].acknowledge_model_limitations).toBe(true);
+  // Recorded public chargers (2) are compared with the estimate (4); restricted ones are not counted.
+  const more=()=>screen.getByText('More suggested').nextElementSibling!.textContent;
+  await screen.findByText('2 more charging points suggested here.');expect(more()).toBe('2');
+  expect(screen.getByRole('heading',{name:'EV demand in this area'})).toBeTruthy();expect(screen.getByText('First site')).toBeTruthy();
+  fireEvent.change(screen.getByLabelText('Existing charging points'),{target:{value:'0'}});expect(more()).toBe('4');
+  fireEvent.change(screen.getByLabelText(/Total parking bays/),{target:{value:'300'}});expect(more()).toBe('6');
+  fireEvent.click(screen.getByRole('button',{name:'Use recorded number'}));expect(more()).toBe('4');
+  // These boxes are comparison inputs, so the saved site and its estimate stay valid.
+  expect(screen.getByText('Saved to this site’s prediction history.')).toBeTruthy();
   fireEvent.click(screen.getByRole('button',{name:'Choose Selangor pin'}));
   expect(screen.queryByText('Saved to this site’s prediction history.')).toBeNull();
+  expect(screen.queryByRole('heading',{name:'EV demand in this area'})).toBeNull();
+  expect((screen.getByLabelText(/Total parking bays/) as HTMLInputElement).value).toBe('');
 });
 
 
